@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Document Access System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="auth-page">
+<section class="auth-card">
+<p class="eyebrow">Create Account</p>
+<h1>Sign Up</h1>
+<p class="sub">Register once and use token-based access for your documents.</p>
+
+<label class="field">
+<span>Name</span>
+<input id="name" type="text" placeholder="your name">
+</label>
+
+<label class="field">
+<span>Email</span>
+<input id="email" type="email" placeholder="you@example.com">
+</label>
+
+<label class="field">
+<span>Password</span>
+<input id="password" type="password" placeholder="minimum 6 characters">
+</label>
+
+<button id="signupBtn" class="primary" type="button">Create Account</button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="switch">Already have an account? <a href="login.html">Login</a></p>
+</section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

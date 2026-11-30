@@ -1,20 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Hackathon App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Access System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>Hackathon Debug App</h1>
+<div class="bg-glow bg-glow-a"></div>
+<div class="bg-glow bg-glow-b"></div>
 
-<input id="userId" placeholder="user id" value="demo-user">
-<input id="title" placeholder="title">
-<input type="password" id="secret" placeholder="secret">
+<main class="page">
+<section class="hero">
+<p class="eyebrow">Secure Records Workspace</p>
+<h1>Document Access System</h1>
+<p class="subtitle">Create private document records, view only your own entries, and remove them safely.</p>
+<div class="session-bar">
+<span class="chip" id="sessionUser">Signed in</span>
+<button id="logoutBtn" class="ghost" type="button">Logout</button>
+</div>
+</section>
 
-<button onclick="create()">Create</button>
+<section class="panel">
+<h2>Create Document</h2>
 
-<div id="list"></div>
+<div class="field-grid">
+<label class="field">
+<span>Title</span>
+<input id="title" placeholder="document title">
+</label>
+
+<label class="field">
+<span>Secret</span>
+<input type="password" id="secret" placeholder="document secret">
+</label>
+</div>
+
+<div class="actions">
+<button id="createBtn" class="primary">Create</button>
+<button id="refreshBtn" class="ghost">Refresh List</button>
+</div>
+
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Your Documents</h2>
+<span class="chip" id="count">0 items</span>
+</div>
+<div id="list" class="list"></div>
+</section>
+</main>
 
 <script src="app.js"></script>
 

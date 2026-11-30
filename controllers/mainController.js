@@ -1,7 +1,13 @@
 const service=require("../services/mainService")
 
 function getUserId(req){
-return String(req.headers["x-user-id"]||"anonymous")
+const id=req.user&&req.user.id
+if(!id){
+const err=new Error("unauthorized")
+err.status=401
+throw err
+}
+return String(id)
 }
 
 function handleError(res,err){

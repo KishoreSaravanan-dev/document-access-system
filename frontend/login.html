@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Document Access System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<main class="auth-page">
+<section class="auth-card">
+<p class="eyebrow">Welcome Back</p>
+<h1>Login</h1>
+<p class="sub">Sign in to manage your secured document records.</p>
+
+<label class="field">
+<span>Email</span>
+<input id="email" type="email" placeholder="you@example.com">
+</label>
+
+<label class="field">
+<span>Password</span>
+<input id="password" type="password" placeholder="your password">
+</label>
+
+<button id="loginBtn" class="primary" type="button">Login</button>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p class="switch">New here? <a href="signup.html">Create an account</a></p>
+</section>
+</main>
+<script src="auth.js"></script>
+</body>
+</html>

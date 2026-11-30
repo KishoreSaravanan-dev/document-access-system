@@ -1,0 +1,8 @@
+[
+  {
+    "id": "eb0c56c7-2be6-4329-b5d6-dd165646c08c",
+    "name": "Test User",
+    "email": "test.user@example.com",
+    "passwordHash": "30e4550306cdebc619bd6ecf0551e711:3c206fa5d17cef2a04f8f5aeae081955a65c93387fc04034e67665bab42eb8ed"
+  }
+]

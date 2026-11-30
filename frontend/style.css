@@ -1,14 +1,272 @@
+:root{
+--bg:#f5efe3;
+--ink:#1f2a24;
+--muted:#5f6d64;
+--panel:#fffaf2;
+--edge:#d8cdb9;
+--accent:#cb5d2f;
+--accent-2:#147d6f;
+--danger:#9d2a2a;
+--shadow:0 16px 36px rgba(22,29,25,0.12);
+}
+
+*{
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial;
-margin:40px;
+margin:0;
+min-height:100vh;
+font-family:"Space Grotesk",sans-serif;
+color:var(--ink);
+background:
+radial-gradient(circle at 20% -10%, #f9dcb7 0%, transparent 42%),
+radial-gradient(circle at 95% 15%, #b8ddcf 0%, transparent 38%),
+var(--bg);
+overflow-x:hidden;
+}
+
+.bg-glow{
+position:fixed;
+width:480px;
+height:480px;
+border-radius:50%;
+filter:blur(58px);
+opacity:0.18;
+z-index:0;
+pointer-events:none;
+animation:drift 10s ease-in-out infinite alternate;
+}
+
+.bg-glow-a{
+background:#d95f32;
+left:-120px;
+bottom:-100px;
+}
+
+.bg-glow-b{
+background:#148e77;
+right:-150px;
+top:-110px;
+animation-delay:1.8s;
+}
+
+.page{
+position:relative;
+z-index:1;
+max-width:980px;
+margin:0 auto;
+padding:34px 18px 64px;
+display:grid;
+gap:18px;
+}
+
+.hero{
+background:linear-gradient(120deg,#1f2a24,#254337);
+color:#f5f0e8;
+padding:26px 24px;
+border:1px solid #355f4d;
+border-radius:18px;
+box-shadow:var(--shadow);
+animation:rise 500ms ease-out both;
+}
+
+.eyebrow{
+margin:0;
+font-family:"IBM Plex Mono",monospace;
+font-size:12px;
+letter-spacing:0.08em;
+text-transform:uppercase;
+opacity:0.9;
+}
+
+h1{
+margin:8px 0 10px;
+font-size:clamp(28px,4vw,42px);
+line-height:1.05;
+}
+
+.subtitle{
+margin:0;
+color:#d9e1da;
+max-width:62ch;
+}
+
+.session-bar{
+margin-top:16px;
+display:flex;
+gap:10px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.panel{
+background:var(--panel);
+border:1px solid var(--edge);
+border-radius:18px;
+padding:20px;
+box-shadow:var(--shadow);
+animation:rise 580ms ease-out both;
+}
+
+.panel:nth-of-type(3){
+animation-delay:80ms;
+}
+
+h2{
+margin:0 0 16px;
+font-size:22px;
+}
+
+.field-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.field{
+display:grid;
+gap:6px;
+font-size:14px;
+color:var(--muted);
 }
 
 input{
-display:block;
-margin:10px 0;
-padding:8px;
+width:100%;
+padding:12px 12px;
+border:1px solid var(--edge);
+border-radius:12px;
+font:inherit;
+color:var(--ink);
+background:#fff;
+outline:none;
+transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+input:focus{
+border-color:var(--accent-2);
+box-shadow:0 0 0 3px rgba(20,125,111,0.18);
+}
+
+.actions{
+margin-top:14px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
 }
 
 button{
-padding:10px;
+border:1px solid transparent;
+border-radius:12px;
+padding:10px 14px;
+font:500 14px "IBM Plex Mono",monospace;
+cursor:pointer;
+transition:transform .12s ease, filter .2s ease;
+}
+
+button:hover{
+transform:translateY(-1px);
+filter:brightness(1.03);
+}
+
+button:active{
+transform:translateY(0);
+}
+
+.primary{
+background:linear-gradient(135deg,var(--accent),#d47332);
+color:#fff;
+}
+
+.ghost{
+background:#f2f8f6;
+border-color:#cfe0da;
+color:#1c4d43;
+}
+
+.danger{
+background:#fff5f5;
+border-color:#f1cbcb;
+color:var(--danger);
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:12px;
+}
+
+.chip{
+background:#f3ece1;
+border:1px solid var(--edge);
+padding:5px 10px;
+border-radius:999px;
+font:500 12px "IBM Plex Mono",monospace;
+color:#516056;
+}
+
+.status{
+min-height:20px;
+margin:12px 0 0;
+font-size:14px;
+color:#26493f;
+}
+
+.list{
+display:grid;
+gap:10px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:14px;
+border:1px solid var(--edge);
+border-radius:14px;
+background:#fff;
+}
+
+.item-title{
+margin:0;
+font-size:17px;
+}
+
+.item-meta{
+margin:4px 0 0;
+font-family:"IBM Plex Mono",monospace;
+font-size:12px;
+color:var(--muted);
+}
+
+.empty{
+padding:16px;
+border:1px dashed var(--edge);
+border-radius:14px;
+color:var(--muted);
+background:#fff;
+}
+
+@keyframes rise{
+from{transform:translateY(12px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes drift{
+from{transform:translate3d(0,0,0);}
+to{transform:translate3d(16px,-12px,0);}
+}
+
+@media (max-width:860px){
+.field-grid{
+grid-template-columns:1fr;
+}
+
+.item{
+flex-direction:column;
+align-items:flex-start;
+}
 }
